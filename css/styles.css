@@ -1,0 +1,192 @@
+/* Basic reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    color: #222;
+    padding: 0;
+    margin: 0;
+}
+
+/* Header and navigation */
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 1rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main layout */
+main {
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    padding: 0 1rem;
+}
+
+h1, h2 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* Form styling */
+form {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+fieldset.form-group {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+legend {
+    font-weight: bold;
+}
+
+/* Buttons */
+.button-group,
+.theme-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#send-btn,
+#calculate-btn {
+    background-color: #007bff;
+    color: #fff;
+}
+
+#cancel-btn {
+    background-color: #888;
+    color: #fff;
+}
+
+.theme-btn {
+    background-color: #555;
+    color: #fff;
+}
+
+/* Output box */
+.output-box {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    min-height: 60px;
+    margin-bottom: 1.5rem;
+}
+
+.output-box p {
+    margin-bottom: 0.4rem;
+}
+
+.error-message {
+    color: #b00020;
+    font-weight: bold;
+}
+
+/* Theme switcher section */
+.theme-switcher h2 {
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 0.8rem 0;
+}
+
+/* Light/Dark theme classes applied on body */
+body.light-theme {
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+body.dark-theme {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+body.dark-theme header,
+body.dark-theme footer {
+    background-color: #000;
+}
+
+body.dark-theme form,
+body.dark-theme .output-box {
+    background-color: #1f1f1f;
+    box-shadow: 0 0 5px rgba(255,255,255,0.1);
+}
+
+body.dark-theme input[type="text"],
+body.dark-theme input[type="email"] {
+    background-color: #333;
+    color: #f5f5f5;
+    border: 1px solid #555;
+}
