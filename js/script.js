@@ -72,7 +72,7 @@ function userForm() {
     const fullName = firstName + " " + lastName;
     const membership = membershipRadio.value; // Premium, Standard, or Basic
 
-    // Nicely formatted output using innerHTML
+    // formatted output using innerHTML
     if (outputDiv) {
         outputDiv.innerHTML = `
             <h2>User Information</h2>
@@ -112,25 +112,32 @@ function myExcelFuns() {
         return;
     }
 
-    // Remove extra spaces at the beginning and end
+    // Remove extra spaces
     numberStr = numberStr.trim();
 
-    // Convert to array using space as delimiter
+    // Convert string into array
     const numberArr = numberStr.split(" ");
 
-    // Create a clean numeric array with no empty strings
     const finalNumericArray = [];
 
+    // VALIDATION: Stop if ANY item is not a number
     for (let i = 0; i < numberArr.length; i++) {
         const item = numberArr[i].trim();
+
         if (item !== "") {
             const num = Number(item);
-            if (!isNaN(num)) {
-                finalNumericArray.push(num);
+
+            if (isNaN(num)) {
+                alert(`Invalid input: "${item}". Please enter numbers only.`);
+                outputSpan.innerText = "Invalid input. Only numbers allowed.";
+                return; //  STOP FUNCTION COMPLETELY
             }
+
+            finalNumericArray.push(num);
         }
     }
 
+    // If array is empty after filtering (should not happen but safe)
     if (finalNumericArray.length === 0) {
         alert("No valid numbers were found. Please check your input.");
         outputSpan.innerText = "No valid numbers found.";
@@ -143,7 +150,7 @@ function myExcelFuns() {
     const isMax = document.getElementById("max")?.checked;
     const isMin = document.getElementById("min")?.checked;
 
-    // Calculate based on selection
+    // Perform calculation
     if (isSum) {
         let total = 0;
         for (let i = 0; i < finalNumericArray.length; i++) {
@@ -151,6 +158,7 @@ function myExcelFuns() {
         }
         result = total;
         outputSpan.innerText = "Total (AutoSum) = " + result;
+
     } else if (isAvg) {
         let total = 0;
         for (let i = 0; i < finalNumericArray.length; i++) {
@@ -158,8 +166,8 @@ function myExcelFuns() {
         }
         result = total / finalNumericArray.length;
         outputSpan.innerText = "Average = " + result;
+
     } else if (isMax) {
-        // Find maximum using Math.max
         let maxValue = finalNumericArray[0];
         for (let i = 1; i < finalNumericArray.length; i++) {
             if (finalNumericArray[i] > maxValue) {
@@ -168,8 +176,8 @@ function myExcelFuns() {
         }
         result = maxValue;
         outputSpan.innerText = "Maximum = " + result;
+
     } else {
-        // Min (either min radio checked or default else)
         let minValue = finalNumericArray[0];
         for (let i = 1; i < finalNumericArray.length; i++) {
             if (finalNumericArray[i] < minValue) {
